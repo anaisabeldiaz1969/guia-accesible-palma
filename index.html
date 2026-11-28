@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Movilidad Accesible — Palma de Mallorca</title>
+  <meta name="description" content="Guía práctica y accesible para moverse por Palma de Mallorca en autobús, tren, metro, taxi adaptado y aeropuerto para personas con discapacidad física, visual, auditiva o cognitiva." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Barra de herramientas de accesibilidad -->
+  <div class="a11y-bar" role="region" aria-label="Herramientas de accesibilidad">
+    <div class="container a11y-bar__inner">
+      <span class="a11y-bar__label">Accesibilidad de esta guía:</span>
+      <div class="a11y-bar__controls">
+        <div class="btn-group" role="group" aria-label="Tamaño de letra">
+          <button type="button" class="a11y-btn" id="btn-font-down" aria-label="Reducir tamaño de letra">A-</button>
+          <button type="button" class="a11y-btn" id="btn-font-reset" aria-label="Tamaño de letra normal">A</button>
+          <button type="button" class="a11y-btn" id="btn-font-up" aria-label="Aumentar tamaño de letra">A+</button>
+        </div>
+
+        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false">
+          <span aria-hidden="true">◐</span> Alto contraste
+        </button>
+
+        <button type="button" class="a11y-btn" id="btn-easy-read" aria-pressed="false">
+          <span aria-hidden="true">📖</span> Lectura fácil
+        </button>
+
+        <button type="button" class="a11y-btn" id="btn-speak-page" aria-pressed="false">
+          <span aria-hidden="true">🔊</span> Escuchar guía
+        </button>
+
+        <button type="button" class="a11y-btn a11y-btn--subtle" id="btn-print">
+          <span aria-hidden="true">🖨️</span> Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera principal -->
+  <header class="hero">
+    <div class="container hero__inner">
+      <div class="hero__badge">Palma de Mallorca · Accesibilidad Universal</div>
+      <h1>Guía para moverse por Palma sin barreras</h1>
+      <p class="hero__subtitle" data-standard-text>
+        Consulta en un solo lugar cómo viajar en autobús, tren, metro, taxi adaptado y aeropuerto. Información adaptada para discapacidad física, visual, auditiva y de orientación.
+      </p>
+      <p class="hero__subtitle easy-only" hidden>
+        Aquí puedes consultar cómo viajar por Palma en bus, tren, metro o taxi si tienes alguna dificultad para moverte, ver, oír u orientarte.
+      </p>
+
+      <nav class="quick-nav" aria-label="Secciones principales">
+        <a href="#buscador-guia">Consultar transportes</a>
+        <a href="#rutas-clave">Lugares clave de Palma</a>
+        <a href="#preguntas-frecuentes">Derechos y dudas</a>
+        <a href="#contactos-ayuda">Teléfonos y webs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- Sección de filtros y buscador -->
+    <section id="buscador-guia" class="section" aria-labelledby="titulo-buscador">
+      <div class="container">
+        <h2 id="titulo-buscador">1. Elige tu necesidad y el transporte</h2>
+
+        <div class="search-box">
+          <label for="input-search" class="search-box__label">
+            Buscar por palabra clave (por ejemplo: <em>rampa, silla, perro guía, braille, ascensor, aeropuerto, taxi</em>)
+          </label>
+          <div class="search-box__row">
+            <input
+              id="input-search"
+              type="search"
+              class="search-box__input"
+              placeholder="Escribe lo que necesitas consultar..."
+              autocomplete="off"
+            />
+            <button type="button" id="btn-clear-filters" class="btn-secondary">
+              Limpiar filtros
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtro por tipo de discapacidad -->
+        <div class="filter-group" role="group" aria-labelledby="label-discapacidad">
+          <p id="label-discapacidad" class="filter-group__title">¿Qué tipo de ayuda necesitas?</p>
+          <div class="chip-list" id="disability-filters">
+            <button type="button" class="chip is-active" data-disability="all" aria-pressed="true">
+              <span aria-hidden="true">🌐</span> Todo tipo de discapacidad
+            </button>
+            <button type="button" class="chip" data-disability="fisica" aria-pressed="false">
+              <span aria-hidden="true">♿</span> Movilidad física / Silla de ruedas
+            </button>
+            <button type="button" class="chip" data-disability="visual" aria-pressed="false">
+              <span aria-hidden="true">🦯</span> Visual (ceguera / baja visión)
+            </button>
+            <button type="button" class="chip" data-disability="auditiva" aria-pressed="false">
+              <span aria-hidden="true">🦻</span> Auditiva (sordera / audífono)
+            </button>
+            <button type="button" class="chip" data-disability="cognitiva" aria-pressed="false">
+              <span aria-hidden="true">🧭</span> Orientación / Lectura fácil
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtro por medio de transporte -->
+        <div class="filter-group" role="group" aria-labelledby="label-transporte">
+          <p id="label-transporte" class="filter-group__title">¿Qué medio de transporte vas a usar?</p>
+          <div class="chip-list" id="transport-filters">
+            <button type="button" class="chip is-active" data-transport="all" aria-pressed="true">
+              Todos los medios
+            </button>
+            <button type="button" class="chip" data-transport="emt" aria-pressed="false">
+              🚌 Bus urbano (EMT)
+            </button>
+            <button type="button" class="chip" data-transport="sfm" aria-pressed="false">
+              🚆 Tren y Metro (SFM)
+            </button>
+            <button type="button" class="chip" data-transport="tib" aria-pressed="false">
+              🚍 Bus Mallorca (TIB)
+            </button>
+            <button type="button" class="chip" data-transport="taxi" aria-pressed="false">
+              🚕 Taxi adaptado
+            </button>
+            <button type="button" class="chip" data-transport="aeropuerto" aria-pressed="false">
+              ✈️ Aeropuerto (PMI)
+            </button>
+            <button type="button" class="chip" data-transport="tarjetas" aria-pressed="false">
+              🪪 Tarjetas y ayudas
+            </button>
+          </div>
+        </div>
+
+        <p id="results-status" class="results-status" role="status" aria-live="polite"></p>
+
+        <!-- Grid de tarjetas -->
+        <div id="cards-container" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Sección de lugares clave de Palma -->
+    <section id="rutas-clave" class="section section--alt" aria-labelledby="titulo-rutas">
+      <div class="container">
+        <h2 id="titulo-rutas">2. Cómo llegar a los lugares clave de Palma</h2>
+        <p class="section-intro">
+          Selecciona un punto importante de la ciudad para ver qué transporte accesible te lleva y qué ayudas encontrarás allí.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Lugares clave de Palma" id="places-tablist">
+          <!-- Se rellena desde app.js -->
+        </div>
+
+        <div id="place-panel" class="place-panel" role="tabpanel" tabindex="0">
+          <!-- Se rellena desde app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de preguntas frecuentes y derechos -->
+    <section id="preguntas-frecuentes" class="section" aria-labelledby="titulo-faq">
+      <div class="container">
+        <h2 id="titulo-faq">3. Dudas frecuentes y derechos del viajero</h2>
+        <p class="section-intro">
+          Pulsa en cada pregunta para ver la respuesta clara y práctica.
+        </p>
+        <div id="faq-container" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- Sección de contactos accesibles -->
+    <section id="contactos-ayuda" class="section section--alt" aria-labelledby="titulo-contactos">
+      <div class="container">
+        <h2 id="titulo-contactos">4. Contactos directos y atención sin barreras</h2>
+        <p class="section-intro">
+          Incluimos tanto canales escritos (web o correo, ideales si tienes discapacidad auditiva o prefieres escribir) como teléfonos de atención.
+        </p>
+        <div id="contacts-container" class="contacts-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>
+        <strong>Guía de Movilidad Accesible de Palma de Mallorca</strong> · Diseñada bajo principios de accesibilidad universal (compatible con lectores de pantalla, navegación por teclado, alto contraste, lectura en voz alta y lectura fácil).
+      </p>
+      <p class="footer__note">
+        Consejo: Antes de viajar, si necesitas confirmar el estado puntual de un ascensor o rampa en una estación concreta, revisa los avisos en la web oficial del operador (EMT Palma, TIB / SFM o AENA).
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
